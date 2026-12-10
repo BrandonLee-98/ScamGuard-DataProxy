@@ -460,6 +460,9 @@ def load_cached_agent():
 # ---------------------------------------------------------------------------
 sync_environment_keys()
 
+if "show_welcome_lightbox" not in st.session_state:
+    st.session_state.show_welcome_lightbox = True
+
 if "user_state" not in st.session_state:
     st.session_state.user_state = UserSessionState()
 
@@ -525,6 +528,120 @@ st.markdown(
     [data-testid="stWidgetLabel"] p {{
         font-size: {base_px} !important;
         line-height: 1.65 !important;
+    }}
+
+    /* Sleek Modal Lightbox Styling */
+    div[data-testid="stDialog"] div[role="dialog"] {{
+        border-radius: 20px !important;
+        border: 1px solid rgba(96, 165, 250, 0.45) !important;
+        box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55) !important;
+    }}
+    .lightbox-hero {{
+        background: linear-gradient(135deg, #0B192C 0%, #1E3A8A 58%, #2563EB 100%);
+        border: 1px solid rgba(147, 197, 253, 0.32);
+        border-radius: 16px;
+        padding: 1.5rem 1.75rem;
+        margin-bottom: 1.15rem;
+        color: #FFFFFF !important;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+    }}
+    .lightbox-course-badge {{
+        display: inline-block;
+        background: rgba(15, 23, 42, 0.55);
+        color: #93C5FD !important;
+        border: 1px solid rgba(147, 197, 253, 0.4);
+        border-radius: 999px;
+        padding: 0.22rem 0.85rem;
+        font-size: 0.78em !important;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin-bottom: 0.65rem;
+    }}
+    .lightbox-hero h2 {{
+        color: #FFFFFF !important;
+        font-size: 1.65em !important;
+        font-weight: 800 !important;
+        margin: 0 0 0.35rem 0 !important;
+        line-height: 1.25 !important;
+    }}
+    .lightbox-hero p {{
+        color: #E2E8F0 !important;
+        font-size: 0.96em !important;
+        margin: 0 !important;
+        line-height: 1.5 !important;
+    }}
+    .lightbox-features {{
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-bottom: 1.15rem;
+    }}
+    @media (max-width: 760px) {{
+        .lightbox-features {{
+            grid-template-columns: 1fr;
+        }}
+    }}
+    .lightbox-feature-card {{
+        background: rgba(30, 58, 138, 0.16);
+        border: 1px solid rgba(96, 165, 250, 0.32);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+    }}
+    .lightbox-feature-title {{
+        font-weight: 800 !important;
+        color: #60A5FA !important;
+        font-size: 0.92em !important;
+        margin-bottom: 0.25rem !important;
+    }}
+    .lightbox-feature-desc {{
+        font-size: 0.84em !important;
+        line-height: 1.45 !important;
+        opacity: 0.92;
+    }}
+    .lightbox-team-box {{
+        background: linear-gradient(180deg, rgba(30, 41, 59, 0.32) 0%, rgba(15, 23, 42, 0.55) 100%);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-left: 5px solid #3B82F6;
+        border-radius: 14px;
+        padding: 1.1rem 1.35rem;
+        margin-bottom: 1.15rem;
+    }}
+    .lightbox-team-header {{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }}
+    .lightbox-team-name {{
+        font-size: 1.12em !important;
+        font-weight: 800 !important;
+        color: #60A5FA !important;
+    }}
+    .lightbox-team-tag {{
+        font-size: 0.78em !important;
+        font-weight: 700;
+        padding: 0.18rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.18);
+        border: 1px solid rgba(96, 165, 250, 0.4);
+    }}
+    .lightbox-members-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.6rem;
+    }}
+    .lightbox-member-pill {{
+        background: rgba(59, 130, 246, 0.12);
+        border: 1px solid rgba(147, 197, 253, 0.32);
+        border-radius: 10px;
+        padding: 0.55rem 0.85rem;
+        font-weight: 700 !important;
+        font-size: 0.9em !important;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
     }}
 
     /* Sleek Hero Banner */
@@ -827,6 +944,100 @@ st.markdown(
 
 
 # ---------------------------------------------------------------------------
+# 5B. FIRST-VISIT POPUP LIGHTBOX (PROJECT & TEAM DATA PROXY SHOWCASE)
+# ---------------------------------------------------------------------------
+TEAM_MEMBERS = [
+    "Brandon Matias",
+    "Elijah Raines",
+    "Jonah Joseph",
+    "Fifehanmi Ogedengbe",
+    "Justin Davis",
+]
+
+
+def _render_welcome_lightbox_body():
+    """Renders the rich HTML project, group, and member showcase inside the lightbox."""
+    members_html = "".join(
+        f'<div class="lightbox-member-pill"><span>🛡️</span><span>{member}</span></div>'
+        for member in TEAM_MEMBERS
+    )
+    st.markdown(
+        f"""
+        <div class="lightbox-hero">
+            <div class="lightbox-course-badge">ITAI 2376 Project Showcase • Houston City College</div>
+            <h2>🛡️ ScamGuard AI</h2>
+            <p>
+                An autonomous ReAct-based digital safety companion and adaptive training simulator built to
+                help older adults detect phishing, verify suspicious messages, and practice scam defense safely.
+            </p>
+        </div>
+
+        <div class="lightbox-features">
+            <div class="lightbox-feature-card">
+                <div class="lightbox-feature-title">🔍 Multi-Factor Risk Scanner</div>
+                <div class="lightbox-feature-desc">
+                    Scores suspicious texts, links, and calls from 0–100 with live FTC &amp; AARP threat intelligence.
+                </div>
+            </div>
+            <div class="lightbox-feature-card">
+                <div class="lightbox-feature-title">🎯 Adaptive RL Training</div>
+                <div class="lightbox-feature-desc">
+                    Interactive scam roleplay that scales automatically from Beginner to Advanced difficulty.
+                </div>
+            </div>
+            <div class="lightbox-feature-card">
+                <div class="lightbox-feature-title">🔬 Professor X-Ray Trace</div>
+                <div class="lightbox-feature-desc">
+                    Full live visibility into PII guardrails, intent routing, LangChain tool calls, and memory.
+                </div>
+            </div>
+        </div>
+
+        <div class="lightbox-team-box">
+            <div class="lightbox-team-header">
+                <span class="lightbox-team-name">👥 Group: Team Data Proxy</span>
+                <span class="lightbox-team-tag">5 Group Members</span>
+            </div>
+            <div class="lightbox-members-grid">
+                {members_html}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+_raw_dialog = getattr(st, "dialog", getattr(st, "experimental_dialog", None))
+
+if _raw_dialog is not None:
+    try:
+        @_raw_dialog("Welcome to ScamGuard AI — Team Data Proxy", width="large")
+        def show_welcome_lightbox():
+            _render_welcome_lightbox_body()
+            if st.button("🚀 Launch ScamGuard AI", type="primary", use_container_width=True, key="dismiss_welcome_modal_btn"):
+                st.rerun()
+    except TypeError:
+        @_raw_dialog("Welcome to ScamGuard AI — Team Data Proxy")
+        def show_welcome_lightbox():
+            _render_welcome_lightbox_body()
+            if st.button("🚀 Launch ScamGuard AI", type="primary", use_container_width=True, key="dismiss_welcome_modal_btn"):
+                st.rerun()
+else:
+    def show_welcome_lightbox():
+        with st.container(border=True):
+            _render_welcome_lightbox_body()
+            if st.button("🚀 Launch ScamGuard AI", type="primary", use_container_width=True, key="dismiss_welcome_fallback_btn"):
+                st.rerun()
+
+
+if st.session_state.show_welcome_lightbox:
+    # Flip flag to False immediately so closing via 'X', backdrop click, or the CTA button
+    # dismisses the popup cleanly without reopening on subsequent widget interactions.
+    st.session_state.show_welcome_lightbox = False
+    show_welcome_lightbox()
+
+
+# ---------------------------------------------------------------------------
 # 6. UNDER-THE-HOOD AGENT TRANSPARENCY RENDERER
 # ---------------------------------------------------------------------------
 def render_pipeline_trace(
@@ -895,7 +1106,11 @@ def render_pipeline_trace(
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("## 🛡️ ScamGuard Hub")
-    st.caption("Senior Digital Safety & Training")
+    st.caption("Built by Team Data Proxy • ITAI 2376")
+
+    if st.button("👥 About Project & Team", use_container_width=True):
+        st.session_state.show_welcome_lightbox = True
+        st.rerun()
 
     # Accessibility Font Size Toggle
     st.markdown("### 👁️ Reading Comfort")
@@ -1570,6 +1785,27 @@ with tab_safety:
 </ul>
 </div>
 </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("---")
+    st.markdown("### 👥 Project Credits — Team Data Proxy")
+    members_credits_html = "".join(
+        f'<div class="lightbox-member-pill"><span>🛡️</span><span>{member}</span></div>'
+        for member in TEAM_MEMBERS
+    )
+    st.markdown(
+        f"""
+        <div class="lightbox-team-box">
+            <div class="lightbox-team-header">
+                <span class="lightbox-team-name">ScamGuard AI • Team Data Proxy</span>
+                <span class="lightbox-team-tag">ITAI 2376 • Houston City College</span>
+            </div>
+            <div class="lightbox-members-grid">
+                {members_credits_html}
+            </div>
+        </div>
         """,
         unsafe_allow_html=True,
     )
